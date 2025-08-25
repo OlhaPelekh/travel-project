@@ -3,4 +3,70 @@
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; } */
 
-@import url('./assets/reset.css');
+@import url('assets/reset.css');
+
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+/* Icon Font */
+@font-face {
+    font-family: 'icomoon';
+    src: url('assets/fonts/icomoon.eot?uu7sj8');
+    src: url('assets/fonts/icomoon.eot?uu7sj8#iefix') format('embedded-opentype'),
+        url('assets/fonts/icomoon.ttf?uu7sj8') format('truetype'),
+        url('assets/fonts/icomoon.woff?uu7sj8') format('woff'),
+        url('assets/fonts/icomoon.svg?uu7sj8#icomoon') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+[class*="icon-"]:before {
+    font-family: 'icomoon' !important;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: inline-block;
+    color: #fff;
+}
+
+.icon-facebook:before {
+    content: "\66";
+}
+
+.icon-instagram:before {
+    content: "\69";
+}
+
+.icon-youtube:before {
+    content: "\79";
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: #fff;
+}
+
+/* + */
+[class*="__container"] {
+    max-width: 1140px;
+    padding: 0 10px;
+    margin: 0 auto;
+}
+
+.wrapper {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper>main {
+    flex-grow: 1;
+}
+
