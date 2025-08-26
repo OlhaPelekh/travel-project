@@ -1,0 +1,22 @@
+<mat-toolbar class="header">
+  <div class="header__container">
+    <a class="header__logo" (click)="navigateToHome()">
+      <img src="/assets/img/logo.svg" alt="Travel Logo" class="header__logo-img" />
+      <h3 class="header__logo-text">Travel</h3>
+    </a>
+    <div class="header__menu">
+      <button mat-button (click)="navigateToBooking()" class="nav-button">Booking</button>
+      <button mat-button [matMenuTriggerFor]="userMenu" class="nav-button">
+        <mat-icon>person</mat-icon>
+        User</button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item disabled class="user-info">
+          <span class="user-name">John Doe</span>
+        </button>
+        <button mat-menu-item (click)="navigateToSignIn()" class="sign-out-btn">
+          <mat-icon>logout</mat-icon>
+          Sign out</button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
