@@ -85,11 +85,3 @@
 .mat-mdc-menu-item.sign-out-btn:hover {
     background: #2fa1c4;
 }
-
-.mat-mdc-menu-item mat-icon {
-    margin-right: 12px;
-}
-
-.mat-mdc-menu-item:not(.sign-out-btn):hover {
-    background-color: #f0f0f0;
-}

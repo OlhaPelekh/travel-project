@@ -10,8 +10,8 @@
         <mat-icon>person</mat-icon>
         User</button>
       <mat-menu #userMenu="matMenu">
-        <button mat-menu-item disabled class="user-info">
-          <span class="user-name">John Doe</span>
+        <button mat-menu-item (click)="navigateToUserInfo()" class="user-info">
+          <span class="user-name">{{user.name}}</span>
         </button>
         <button mat-menu-item (click)="navigateToSignIn()" class="sign-out-btn">
           <mat-icon>logout</mat-icon>

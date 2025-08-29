@@ -1,1 +1,56 @@
-<p>filter works!</p>
+<section class="tours-filter filter">
+    <div class="tours-filter__container">
+        <div class="tours-filter__content">
+            <h2 class="content-filter__title">Enjoy the beauty of every journey with Travel</h2>
+            <div class="filter-buttons">
+                <button mat-raised-button class="reset-button" (click)="resetFilters()">
+                    <mat-icon>refresh</mat-icon>
+                    Reset
+                </button>
+                <button mat-raised-button class="search-button" (click)="applyFilter()">
+                    <mat-icon>search</mat-icon>
+                    Search
+                </button>
+            </div>
+        </div>
+        <form class="tours-filter__form" autocomplete="off">
+            <div class="filter-grid">
+                <mat-form-field class="filter-field" appearance="outline">
+                    <mat-label>Search by country</mat-label>
+                    <input matInput 
+                    [(ngModel)]="filterData.search"
+                            name="search"
+                           placeholder="Enter country name">
+                    <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+                <mat-form-field class="filter-field" appearance="outline">
+                    <mat-label>Climate</mat-label>
+                    <mat-select [(ngModel)]="filterData.climate" name="climate">
+                        <mat-option value=""></mat-option>
+                        <mat-option *ngFor="let option of climateOptions" [value]="option.value">
+                            {{option.label}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field class="filter-field" appearance="outline">
+                    <mat-label>Duration</mat-label>
+                    <mat-select [(ngModel)]="filterData.duration" name="duration">
+                        <mat-option value=""></mat-option>
+                        <mat-option *ngFor="let option of durationOptions" [value]="option.value">
+                            {{option.label}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field class="filter-field" appearance="outline">
+                    <mat-label>Hotel Class</mat-label>
+                    <mat-select [(ngModel)]="filterData.stars" name="stars">
+                        <mat-option value=""></mat-option>
+                        <mat-option *ngFor="let option of hotelClassOptions" [value]="option.value">
+                            {{option.label}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </form>
+    </div>
+</section>

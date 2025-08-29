@@ -31,18 +31,18 @@
     gap: 24px;
 }
 
-.social__link {
+.social-link {
     color: #ffffff;
     font-size: 32px;
     width: 48px;
     height: 48px;
 }
 
-.social__link:hover {
+.social-link:hover {
     color: #45c1e7;
 }
 
-.social__link mat-icon {
+.social-link mat-icon {
     font-size: 32px;
     width: 32px;
     height: 32px;

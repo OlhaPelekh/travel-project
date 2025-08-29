@@ -14,9 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './header.css'
 })
 export class Header {
-  constructor(
-    private router: Router
-  ) { }
+  constructor(private router: Router) { }
 
   public navigateToHome(): void {
     this.router.navigate(['']);
@@ -24,7 +22,14 @@ export class Header {
   public navigateToBooking(): void {
     this.router.navigate(['booking']);
   }
+  public navigateToUserInfo(): void {
+    this.router.navigate(['user']);
+  }
   public navigateToSignIn(): void {
     this.router.navigate(['signin']);
   }
+
+  public user = {
+    name: 'John Doe'
+  };
 }
