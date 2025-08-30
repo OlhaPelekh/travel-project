@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ITourApiResponse } from '../types/tour';
+import { ITourApiResponse, ITourDetailApiResponse} from '../types/tour';
 
 @Injectable({
   providedIn: 'root'
@@ -28,7 +28,7 @@ export class TourService {
     return this.http.get<ITourApiResponse>(url);
   }
     
-  // getCardById(id: string): Observable<Card> {
-  //   return this.http.get<Card>(`${this.apiUrl}/tours/${id}`);
-  // }
+  getTourById(id: string | null): Observable<ITourDetailApiResponse> {
+    return this.http.get<ITourDetailApiResponse>(`${this.apiUrl}/tours/${id}`);
+  }
 }

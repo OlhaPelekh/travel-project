@@ -1,5 +1,5 @@
 export interface ITour {
-    id: number;
+    id: string;
     country: string;
     climate: string;
     duration: string;
@@ -11,7 +11,7 @@ export interface ITour {
 }
 
 export interface ITourFromApi {
-  _id: number;
+  _id: string;
   country: string;
   climate: string;
   duration: string;
@@ -27,4 +27,9 @@ export interface ITourFromApi {
 export interface ITourApiResponse {
   success: boolean;
   data: ITourFromApi[];
+}
+
+export interface ITourDetailApiResponse {
+  success: boolean;
+  data: ITourFromApi | null;
 }
