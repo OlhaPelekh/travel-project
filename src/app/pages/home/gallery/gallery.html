@@ -1,1 +1,40 @@
-<p>gallery works!</p>
+<section class="tours__gallery gallery">
+  <div class="gallery__container">
+    <div class="gallery__grid">
+      <mat-card *ngFor="let tour of tours" class="gallery__card" [class.mat-elevation-z4]="true">
+
+        <div class="gallery__card-image-wrapper">
+          <img mat-card-image [src]="tour.image" [alt]="tour.name + ' image'" class="gallery__card-image" />
+
+          <div class="gallery__card-rating">
+            <mat-icon class="rating-icon">star</mat-icon>
+            <span>{{ tour.stars }}</span>
+          </div>
+        </div>
+
+        <mat-card-content class="gallery__card-content">
+          <div class="gallery__card-header">
+            <h3 class="gallery__card-title">{{ tour.name }}</h3>
+            <mat-chip class="climate-chip">{{ tour.climate }}</mat-chip>
+          </div>
+
+          <div class="gallery__card-country">
+            <mat-icon class="country-icon">place</mat-icon>
+            <span>{{ tour.country }}</span>
+          </div>
+
+          <div class="gallery__card-price">
+             ${{ tour.price}}
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="gallery__card-actions">
+          <button mat-raised-button (click)="onBookTour(tour)" color="primary" class="gallery__card-button">
+            <mat-icon>flight_takeoff</mat-icon>
+            Book a tour
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</section>

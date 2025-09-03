@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ITourApiResponse, ITourDetailApiResponse} from '../types/tour';
+import { API_URL } from '../utils/constants';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TourService {
-  private readonly apiUrl = 'http://localhost:3000/api';
+  private readonly apiUrl = API_URL;
 
   constructor(private http: HttpClient) {}
 
