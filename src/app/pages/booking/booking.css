@@ -1,0 +1,46 @@
+/* booking */
+.booking{
+  padding: 60px 0;
+  justify-content: center;
+}
+
+.booking__container {
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #008EC4;
+  font-weight: 700;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.mat-header-cell, .mat-cell {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.mat-header-row {
+  background: #F3F3F3;
+}
+
+.mat-row {
+  transition: background 0.2s;
+}
+
+.mat-row:hover {
+  background: #F3F3F3;
+}
+
+.no-tickets {
+  text-align: center;
+  color: #555;
+  margin-top: 20px;
+}

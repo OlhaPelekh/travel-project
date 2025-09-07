@@ -1,1 +1,47 @@
-<p>tour-info works!</p>
+<section class="trips__info info" *ngIf="tour">
+  <div class="info__container">
+    <mat-card class="info__card" [class.mat-elevation-z8]="true">
+      <div class="info__content">
+        <div class="info__image-section">
+          <img [src]="tour.image" [alt]="tour.country + ' image'" class="info__image" />
+        </div>
+        <div class="info__inner">
+          <div class="content-info__title">
+            <h2 class="info__title">{{ tour.hotel.name }}</h2>
+            <div class="info__accurate">
+              <div class="accurate-item">
+                <span class="accurate-label">Country:</span>
+                <span class="accurate-value">{{ tour.country }}</span>
+              </div>
+              <div class="accurate-item">
+                <span class="accurate-label">Duration:</span>
+                <span class="accurate-value">{{ tour.duration || '14 days' }}</span>
+              </div>
+              <div class="accurate-item">
+                <span class="accurate-label">Climate:</span>
+                <span class="accurate-value">{{ tour.climate }}</span>
+              </div>
+            </div>
+            <mat-divider class="accurate-line"></mat-divider>
+            <div class="info__subtitle">
+              <p class="subtitle-text">
+                {{ tour.description }}
+              </p>
+              <div class="subtitle-price">
+                <span class="price-label">Price:</span>
+                <span class="price-amount">${{ tour.price }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="info__booking-button">
+            <button (click)="showModal()" mat-raised-button color="primary" class="booking__button">
+              Book a trip
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</section>
+
+<app-booking-modal [isOpen]="showModalFlag" [tour]="tour" (close)="closeModal()"></app-booking-modal>

@@ -42,8 +42,8 @@ export class SignIn {
 
   public onSubmit(): void {
     if (this.signinForm.invalid) return;
-
-    this.authService.login(this.signinForm.value.email, this.signinForm.value.password).subscribe({
+    const { email, password } = this.signinForm.getRawValue();
+    this.authService.login(email, password).subscribe({
       next: (response) => {
         if (response.success && response.data && response.token) {
           localStorage.setItem('token', response.token);

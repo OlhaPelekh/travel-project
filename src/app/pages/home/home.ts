@@ -22,17 +22,7 @@ export class Home implements OnInit {
 
   private processToursResponse(response: ITourApiResponse): void {
     if (response.success && response.data) {
-      this.tours = response.data.map(tour => ({
-        id: tour._id,
-        country: tour.country,
-        climate: tour.climate,
-        duration: tour.duration,
-        name: tour.hotel.name,
-        stars: tour.hotel.stars,
-        price: tour.price,
-        image: tour.image,
-        description: tour.description
-      }));
+      this.tours = response.data;
     }
   }
 

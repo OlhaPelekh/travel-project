@@ -5,23 +5,25 @@ import { ITour } from '../../types/tour';
 import { ITourDetailApiResponse } from '../../types/tour';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatChipsModule } from '@angular/material/chips';
+import { MatDividerModule } from '@angular/material/divider';
 import { CommonModule } from '@angular/common';
+import { BookingModal } from '../../shared/booking-modal/booking-modal';
+
 @Component({
   selector: 'app-tour-info',
   imports: [
     CommonModule,
     MatCardModule,
     MatButtonModule,
-    MatIconModule,
-    MatChipsModule
+    MatDividerModule,
+    BookingModal
   ],
   templateUrl: './tour-info.html',
   styleUrl: './tour-info.css'
 })
 export class TourInfo implements OnInit {
-  tour: ITour = {} as ITour;
+  tour: ITour | null = null;
+  showModalFlag = false;
 
   constructor(
     private tourService: TourService,
@@ -38,17 +40,7 @@ export class TourInfo implements OnInit {
     this.tourService.getTourById(id).subscribe({
       next: (response: ITourDetailApiResponse) => {
         if (response.success && response.data) {
-          this.tour = {
-            id: response.data._id,
-            country: response.data.country,
-            climate: response.data.climate,
-            duration: response.data.duration,
-            name: response.data.hotel.name,
-            stars: response.data.hotel.stars,
-            price: response.data.price,
-            image: response.data.image,
-            description: response.data.description
-          };
+          this.tour = response.data;
         }
         console.log('Loaded tour by ID:', response.data);
       },
@@ -56,6 +48,14 @@ export class TourInfo implements OnInit {
         console.error('Error loading tour by ID:', error);
       }
     });
+  }
+
+  showModal(): void {
+    this.showModalFlag = true;
+  }
+
+  closeModal(): void {
+    this.showModalFlag = false;
   }
 
 }

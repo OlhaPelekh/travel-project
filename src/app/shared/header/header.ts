@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { Observable } from 'rxjs';
 import { IUserFromApi } from '../../types/user';
+
 @Component({
   selector: 'app-header',
   imports: [MatToolbarModule,

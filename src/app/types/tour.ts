@@ -1,16 +1,18 @@
 export interface ITour {
-    id: string;
-    country: string;
-    climate: string;
-    duration: string;
+  _id: string;
+  country: string;
+  climate: string;
+  duration: string;
+  hotel: {
     name: string;
     stars: number;
-    price: number;
-    image: string;
-    description: string;
+  };
+  price: number;
+  image: string;
+  description: string;
 }
 
-export interface ITourFromApi {
+export interface ITourFromApi  {
   _id: string;
   country: string;
   climate: string;

@@ -1,0 +1,147 @@
+/* tour-info */
+.info {
+    padding: 60px 0;
+}
+
+.info__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info__card {
+    width: 100%;
+    max-width: 1000px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #F3F3F3;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.info__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 75px;
+    padding: 30px;
+}
+
+.info__image-section {
+    flex-shrink: 0;
+}
+
+.info__image {
+    width: 500px;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 300px;
+}
+
+.content-info__title {
+    margin-bottom: 20px;
+}
+
+.info__title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.info__accurate {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.accurate-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accurate-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+.accurate-value {
+    color: #333;
+    font-size: 14px;
+}
+
+.accurate-line {
+    margin: 10px 0 15px 0;
+    width: 100%;
+    border-color: #ccc;
+}
+
+.info__subtitle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.subtitle-text {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.subtitle-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.price-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.price-amount {
+    font-size: 32px;
+    color: #008EC4;
+    font-weight: 600;
+}
+
+.booking__button {
+    padding: 16px 40px;
+    font-size: 18px;
+    background-color: #008395;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+    width: 100%;
+    min-height: 56px;
+}
+
+.booking__button:hover {
+    background-color: rgb(21, 192, 215);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 131, 149, 0.3);
+}
