@@ -1,0 +1,65 @@
+<section class="sign-up">
+  <div class="sign-up__container">
+    <mat-card class="sign-up-card">
+      <mat-card-header>
+        <mat-card-title class="sign-up-title">Sign Up</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="errorMessage" class="error-message">
+          {{errorMessage}}
+        </div>
+        <div *ngIf="successMessage" class="success-message">
+          {{successMessage}}
+        </div>
+        <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="sign-up-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Last Name</mat-label>
+              <input matInput formControlName="lastName">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>First Name</mat-label>
+              <input matInput formControlName="firstName">
+              <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Middle Name</mat-label>
+            <input matInput formControlName="middleName">
+            <mat-icon matSuffix>person</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Address</mat-label>
+            <input matInput formControlName="address">
+            <mat-icon matSuffix>location_on</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone">
+            <mat-icon matSuffix>phone</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email">
+            <mat-icon matSuffix>email</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="form-field full-width">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+            <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+              <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
+          <button type="submit" class="submit-button">
+            Sign Up
+          </button>
+          <p class="sign-in-text">
+            Already have an account?
+            <a class="sign-in-link" (click)="navigateToSignIn()">Sign In</a>
+          </p>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>

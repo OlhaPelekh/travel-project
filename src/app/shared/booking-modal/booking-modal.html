@@ -1,0 +1,49 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <mat-card class="modal-card" (click)="$event.stopPropagation()">
+    <mat-card-header class="modal-header">
+      <mat-card-title class="modal-title">
+        {{ tour?.country }}
+      </mat-card-title>
+      <button mat-icon-button class="close-button" (click)="onClose()" aria-label="Close modal">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-card-header>
+    <mat-card-content class="modal-content">
+      <div class="message-container" *ngIf="message">
+        <div class="message" [ngClass]="messageType">
+          {{ message }}
+        </div>
+      </div>
+      
+      <div class="modal-row">
+        <span><strong>Duration:</strong> {{ tour?.duration }} days</span>
+        <span><strong>Country:</strong> {{ tour?.country }}</span>
+      </div>
+      <div class="modal-row">
+        <mat-form-field appearance="outline" style="width:100%">
+          <mat-label>Select date</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" [min]="minDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="modal-row">
+        <mat-form-field appearance="outline" style="width:100%">
+          <mat-label>Guests</mat-label>
+          <input matInput type="number" min="1" max="10" [(ngModel)]="guests" required>
+        </mat-form-field>
+      </div>
+      <div class="modal-row">
+        <span><strong>Total:</strong> ${{getTotalPrice(guests, tour?.price || 0)}}</span>
+      </div>
+    </mat-card-content>
+    <mat-card-actions class="modal-actions">
+      <button mat-raised-button color="primary" (click)="bookTrip()" [disabled]="!selectedDate || !guests" class="register-button">
+        Book a trip
+      </button>
+      <button mat-button (click)="onClose()" class="cancel-button">
+        Cancel
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

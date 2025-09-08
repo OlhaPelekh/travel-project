@@ -1,0 +1,15 @@
+<footer class="footer">
+    <div class="footer__container">
+        <mat-divider></mat-divider>
+        <div class="footer__menu">
+            <h3 class="footer__copyright">&#169; Copyright Travel 2025</h3>
+            <div class="footer__socials">
+                <ng-container *ngFor="let link of socialLinks">
+                    <button mat-icon-button class="social-link" aria-label="{{link.name}}" (click)="navigateToSocial(link.url)">
+                        <mat-icon>{{link.icon}}</mat-icon>
+                    </button>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</footer>
