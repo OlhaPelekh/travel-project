@@ -1,1 +1,29 @@
-<p>user-info works!</p>
+<section class="user__info info" *ngIf="user">
+  <div class="info__container">
+    <mat-card class="info__card" [class.mat-elevation-z8]="true">
+      <div class="info__content">
+          <div class="content-info__title">
+            <h2 class="info__title">{{ user.firstName }} {{ user.lastName }}</h2>
+            <div class="info__accurate">
+              <div class="accurate-item">
+                <span class="accurate-label">Email:</span>
+                <span class="accurate-value">{{ user.email }}</span>
+              </div>
+              <div class="accurate-item">
+                <span class="accurate-label">Phone:</span>
+                <span class="accurate-value">{{ user.phone }}</span>
+              </div>
+              <div class="accurate-item">
+                <span class="accurate-label">Address:</span>
+                <span class="accurate-value">{{ user.address }}</span>
+              </div>
+              <div class="accurate-item">
+                <span class="accurate-label">Middle Name:</span>
+                <span class="accurate-value">{{ user.middleName || 'Not specified' }}</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </mat-card>
+  </div>
+</section>
