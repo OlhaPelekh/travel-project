@@ -34,10 +34,10 @@ export class SignUp {
       lastName: ['', Validators.required],
       firstName: ['', Validators.required],
       middleName: ['', Validators.required],
-      address: ['', Validators.required],
-      phone: ['', Validators.required, Validators.pattern('^[0-9]+$')],
-      email: ['', Validators.required, Validators.email],
-      password: ['', Validators.required, Validators.minLength(6)]
+      address: ['', Validators.required],  
+      phone: ['', [Validators.required, Validators.pattern('^\\+[1-9]\\d{11}$')]],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
