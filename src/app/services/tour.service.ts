@@ -12,18 +12,20 @@ export class TourService {
 
   constructor(private http: HttpClient) {}
 
-  getTours(): Observable<ITourApiResponse> {
-    return this.http.get<ITourApiResponse>(`${this.apiUrl}/tours`);
+  getTours(page: number = 1, limit: number = 9): Observable<ITourApiResponse> {
+    return this.http.get<ITourApiResponse>(`${this.apiUrl}/tours?page=${page}&limit=${limit}`);
   }
 
-  filterTours(search: string, climate: string, duration: string, stars: string): Observable<ITourApiResponse> {
+  filterTours(search: string, climate: string, duration: string, stars: string, page: number = 1, limit: number = 9): Observable<ITourApiResponse> {
     const params = new URLSearchParams();
     if (search) params.append('search', search);
     if (climate) params.append('climate', climate);
     if (duration) params.append('duration', duration);
     if (stars) params.append('stars', stars);
+    params.append('page', page.toString());
+    params.append('limit', limit.toString());
     
-    const url = `${this.apiUrl}/tours/filter${params.toString() ? '?' + params.toString() : ''}`;
+    const url = `${this.apiUrl}/tours/filter?${params.toString()}`;
     console.log('Filter API URL:', url);
     
     return this.http.get<ITourApiResponse>(url);

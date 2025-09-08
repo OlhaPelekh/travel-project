@@ -26,9 +26,18 @@ export interface ITourFromApi  {
   description: string;
 }
 
+export interface IPaginationInfo {
+  currentPage: number;
+  totalPages: number;
+  totalTours: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
+
 export interface ITourApiResponse {
   success: boolean;
   data: ITourFromApi[];
+  pagination: IPaginationInfo;
 }
 
 export interface ITourDetailApiResponse {

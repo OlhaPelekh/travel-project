@@ -49,6 +49,19 @@
         </mat-card-actions>
       </mat-card>
     </div>
+    
+    <div class="gallery__pagination" *ngIf="pagination && pagination.totalPages > 1">
+      <mat-paginator
+        [length]="pagination.totalTours"
+        [pageSize]="9"
+        [pageIndex]="pagination.currentPage - 1"
+        [pageSizeOptions]="[9, 18, 27]"
+        [showFirstLastButtons]="true"
+        [hidePageSize]="true"
+        (page)="onPageChange($event)"
+        class="custom-paginator">
+      </mat-paginator>
+    </div>
   </div>
   <app-booking-access-modal [isOpen]="showModalFlag" (close)="closeModal()"></app-booking-access-modal>
 </section>

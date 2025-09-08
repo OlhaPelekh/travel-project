@@ -1,11 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { ITour } from '../../../types/tour';
+import { ITour, IPaginationInfo } from '../../../types/tour';
 import { AuthService } from '../../../services/auth.service';
 import { BookingAccessModal } from '../../../shared/booking-access-modal/booking-access-modal';
 
@@ -17,6 +18,7 @@ import { BookingAccessModal } from '../../../shared/booking-access-modal/booking
     MatButtonModule,
     MatIconModule,
     MatChipsModule,
+    MatPaginatorModule,
     BookingAccessModal
   ],
   templateUrl: './gallery.html',
@@ -27,6 +29,8 @@ export class Gallery {
   constructor(private router: Router, private authService: AuthService) { }
 
   @Input() tours: ITour[] = [];
+  @Input() pagination: IPaginationInfo | null = null;
+  @Output() pageChanged = new EventEmitter<number>();
   showModalFlag = false;
 
   onBookTour(tour: ITour): void {
@@ -44,5 +48,9 @@ export class Gallery {
 
   closeModal(): void {
     this.showModalFlag = false;
+  }
+
+  onPageChange(event: any): void {
+    this.pageChanged.emit(event.pageIndex + 1);
   }
 }
