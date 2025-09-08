@@ -5,18 +5,29 @@
       <h3 class="header__logo-text">Travel</h3>
     </a>
     <div class="header__menu">
-      <button mat-button (click)="navigateToBooking()" class="nav-button">Booking</button>
-      <button mat-button [matMenuTriggerFor]="userMenu" class="nav-button">
-        <mat-icon>person</mat-icon>
-        User</button>
-      <mat-menu #userMenu="matMenu">
-        <button mat-menu-item disabled class="user-info">
-          <span class="user-name">John Doe</span>
+      <button mat-button (click)="navigateToBooking()" class="nav-button" *ngIf="isAuthenticated()">Booking</button>
+      
+      <div *ngIf="isAuthenticated()">
+        <button mat-button [matMenuTriggerFor]="userMenu" class="nav-button">
+          <mat-icon>person</mat-icon>
+          <span *ngIf="currentUser$ | async as user">{{user.firstName}} {{user.lastName}}</span>
         </button>
-        <button mat-menu-item (click)="navigateToSignIn()" class="sign-out-btn">
-          <mat-icon>logout</mat-icon>
-          Sign out</button>
-      </mat-menu>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="navigateToUserInfo()" class="user-info">
+            <mat-icon>account_circle</mat-icon>
+            Profile
+          </button>
+          <button mat-menu-item (click)="logout()" class="sign-out-btn">
+            <mat-icon>logout</mat-icon>
+            Sign out
+          </button>
+        </mat-menu>
+      </div>
+
+      <div *ngIf="!isAuthenticated()" class="auth-buttons">
+        <button mat-button (click)="navigateToSignIn()" class="nav-button">Sign In</button>
+        <button mat-raised-button (click)="navigateToSignUp()" class="nav-button">Sign Up</button>
+      </div>
     </div>
   </div>
 </mat-toolbar>

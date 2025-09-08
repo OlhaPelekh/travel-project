@@ -1,0 +1,29 @@
+<div class="modal-overlay" *ngIf="isOpen" (click)="onClose()">
+  <mat-card class="modal-card" (click)="$event.stopPropagation()">
+    <mat-card-header class="modal-header">
+      <mat-card-title class="modal-title">
+        <mat-icon class="modal-icon">account_circle</mat-icon>
+        Please register to book your trip
+      </mat-card-title>
+      <button mat-icon-button class="close-button" (click)="onClose()" aria-label="Close modal">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-card-header>
+    
+    <mat-card-content class="modal-content">
+      <p class="modal-description">
+        You need an account to make a reservation and access all our travel features.
+      </p>
+    </mat-card-content>
+    
+    <mat-card-actions class="modal-actions">
+      <button mat-raised-button color="primary" (click)="register()" class="register-button">
+        <mat-icon>person_add</mat-icon>
+        Register Now
+      </button>
+      <button mat-button (click)="onClose()" class="cancel-button">
+        Cancel
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

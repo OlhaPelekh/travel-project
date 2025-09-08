@@ -1,1 +1,2 @@
-<main><div class="home__container"><p style="color: black;">home works!</p></div></main>
+<app-filter (filterChanged)="onFilterChanged($event)"></app-filter>
+<app-gallery [tours]="tours" [pagination]="pagination" (pageChanged)="onPageChanged($event)"></app-gallery>
