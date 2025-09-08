@@ -9,7 +9,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 import { BookingService } from '../../services/booking.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService } from '../../services/auth.service';
 import { PriceCalculator } from '../../utils/priceCalculator';
 import { ITour } from '../../types/tour';
@@ -25,8 +24,7 @@ import { ITour } from '../../types/tour';
     MatDatepickerModule,
     MatFormFieldModule,
     MatInputModule,
-    MatNativeDateModule,
-    MatSnackBarModule
+    MatNativeDateModule
   ],
   templateUrl: './booking-modal.html',
   styleUrl: './booking-modal.css'
@@ -40,14 +38,16 @@ export class BookingModal {
   selectedDate: Date | null = null;
   guests: number = 1;
   minDate = new Date();
+  message: string = '';
+  messageType: 'success' | 'error' | '' = '';
 
   constructor(
     private bookingService: BookingService,
-    private snackBar: MatSnackBar,
     private authService: AuthService
   ) { }
 
   onClose(): void {
+    this.clearMessage();
     this.close.emit();
   }
 
@@ -85,7 +85,6 @@ export class BookingModal {
     this.bookingService.createTicket(ticketData).subscribe({
       next: (response) => {
         if (response.success) {
-          this.showSuccess('Trip booked successfully!');
           this.bookingSuccess.emit();
           this.onClose();
         } else {
@@ -99,18 +98,14 @@ export class BookingModal {
     });
   }
 
-  private showSuccess(message: string): void {
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      panelClass: ['success-snackbar']
-    });
+  private showError(message: string): void {
+    this.message = message;
+    this.messageType = 'error';
   }
 
-  private showError(message: string): void {
-    this.snackBar.open(message, 'Close', {
-      duration: 5000,
-      panelClass: ['error-snackbar']
-    });
+  private clearMessage(): void {
+    this.message = '';
+    this.messageType = '';
   }
 
   getTotalPrice(quantity: number, price: number) {
