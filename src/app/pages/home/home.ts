@@ -49,7 +49,7 @@ export class Home implements OnInit {
 
   onFilterChanged(filterData: { search: string; climate: string; duration: string; stars: string }): void {
     this.currentFilters = filterData;
-    this.currentPage = 1; // Reset to first page when filtering
+    this.currentPage = 1;
     this.tourService.filterTours(filterData.search, filterData.climate, filterData.duration, filterData.stars, this.currentPage).subscribe({
       next: (response: ITourApiResponse) => {
         this.processToursResponse(response);
