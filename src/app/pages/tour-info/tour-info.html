@@ -44,4 +44,4 @@
   </div>
 </section>
 
-<app-booking-modal [isOpen]="showModalFlag" [tour]="tour" (close)="closeModal()"></app-booking-modal>
+<app-booking-modal [isOpen]="showModalFlag" [tour]="tour" (close)="closeModal()" (bookingSuccess)="closeModal()"></app-booking-modal>

@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { IUser, IUserApiResponse, IUserDetailApiResponse, IUserFromApi } from '../types/user';
-import { HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 import { API_URL } from '../utils/constants';
+import { HttpHeadersUtil } from '../utils/http-headers';
 
 @Injectable({
   providedIn: 'root'
@@ -46,10 +46,7 @@ export class AuthService {
   }
 
   getCurrentUser(): Observable<IUserDetailApiResponse> {
-    const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
-    });
+    const headers = HttpHeadersUtil.getAuthHeaders();
     return this.http.get<IUserDetailApiResponse>(`${this.apiUrl}/users/me`, { headers });
   }
 

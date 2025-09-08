@@ -34,7 +34,7 @@ export class Booking implements OnInit {
   }
 
   loadTickets(userId: string | null): void {
-    this.bookingService.getTicketsByUserId(userId).subscribe({
+    this.bookingService.getTickets().subscribe({
       next: (response) => {
         if (response.success && response.data) {
           this.tickets = response.data;

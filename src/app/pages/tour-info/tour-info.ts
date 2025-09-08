@@ -57,5 +57,4 @@ export class TourInfo implements OnInit {
   closeModal(): void {
     this.showModalFlag = false;
   }
-
 }
